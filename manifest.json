@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "출결 싱크 헬퍼",
+  "version": "1.0.0",
+  "description": "백오피스 출결 데이터를 수집하여 Google Sheets로 전송합니다.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "출결 싱크 헬퍼"
+  }
+}
