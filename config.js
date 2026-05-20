@@ -1,37 +1,41 @@
 // =====================================================
 // 출결 싱크 헬퍼 — 설정 파일 (config.js)
 // =====================================================
-// ★ 사용 전 반드시 아래 값을 설정하세요.
+// ★ v15.2 통합 Web App 호환 버전
+//
+// [v15.2 변경]
+//  - setup_webapp.gs 와 attendance_webapp.gs 를 하나로 통합
+//  - Web App URL은 하나만 사용합니다.
+//  - 초기 세팅과 데이터 전송은 POST body의 action 값으로 구분합니다.
+//
+// [action 분기]
+//  - action: "setup" → 초기 세팅
+//  - action: "sync"  → 출결 데이터 수집 후 시트 기록
 //
 // [설정 방법]
-//  1. SETUP_URL: 초기 세팅용 GAS Web App URL 입력
-//     (setup_webapp.gs 를 배포한 URL)
-//  2. SYNC_URL: 데이터 수집용 GAS Web App URL 입력
-//     (attendance_webapp.gs 를 배포한 URL)
-//  3. SPREADSHEET_ID: 본인의 Google Sheets ID 입력
-//     (시트 URL에서 /d/ 뒤의 긴 문자열)
-//     예) https://docs.google.com/spreadsheets/d/[여기가 ID]/edit
+//  1. Apps Script에 attendance_webapp.gs v15.2 통합 코드를 배포
+//  2. 배포 URL을 WEB_APP_URL에 입력
+//  3. Google Sheets ID 또는 전체 URL을 SPREADSHEET_ID에 입력
 //
 // [여러 명이 사용하는 경우]
-//  - 각자 GAS를 본인 계정으로 배포하고
-//  - 각자의 URL과 시트 ID를 입력하면 됩니다.
+//  - 각자 본인 Google 계정으로 GAS를 배포하고
+//  - 각자의 Web App URL과 시트 ID를 입력하면 됩니다.
 // =====================================================
 
 const CONFIG = {
-  // ─── Web App URL ────────────────────────────────
-  // 초기 세팅용 Web App URL (setup_webapp.gs 배포 URL)
-  SETUP_URL: "",
+  // ─── 통합 Web App URL ─────────────────────────────
+  // attendance_webapp.gs v15.2 통합 버전 배포 URL
+  WEB_APP_URL: "",
 
-  // 데이터 수집·전송용 Web App URL (attendance_webapp.gs 배포 URL)
-  SYNC_URL: "",
-
-  // ─── Google Sheets ID ───────────────────────────
-  // 본인의 Google Sheets ID
-  // 시트 URL: https://docs.google.com/spreadsheets/d/[SPREADSHEET_ID]/edit
+  // ─── Google Sheets ID 또는 URL ───────────────────
+  // ID만 입력해도 되고, 전체 URL을 입력해도 됩니다.
+  // 예)
+  // 1) 1thuFHnEIO27mCP03oQ08nhlxtdjXt6HvlhUgN_vf2oM
+  // 2) https://docs.google.com/spreadsheets/d/1thuFHnEIO27mCP03oQ08nhlxtdjXt6HvlhUgN_vf2oM/edit
   SPREADSHEET_ID: "",
 
   // ─── 수집 설정 ───────────────────────────────────
-  // 인원 자동 감지 (true 권장)
+  // 인원 자동 감지
   AUTO_DETECT_COUNT: true,
 
   // AUTO_DETECT_COUNT가 false일 때 사용할 고정 인원수

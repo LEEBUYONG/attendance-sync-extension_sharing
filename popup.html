@@ -2,225 +2,289 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>출결 싱크 헬퍼</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      width: 330px;
+      margin: 0;
+      font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: #ffffff;
+      color: #1f2937;
       font-size: 13px;
-      background: #f5f5f5;
-      width: 340px;
-      min-height: 200px;
     }
 
     .header {
       background: #1a237e;
-      color: #fff;
-      padding: 12px 16px 10px;
+      color: #ffffff;
+      padding: 14px 16px 12px;
     }
-    .header h1 { font-size: 15px; font-weight: bold; }
-    .header p  { font-size: 11px; color: #c5cae9; margin-top: 3px; }
 
-    /* ─── 설정 패널 ─── */
-    .settings-panel {
-      background: #fff;
-      border-bottom: 1px solid #e0e0e0;
-      padding: 10px 14px;
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
+
+    .header-subtitle {
+      font-size: 12px;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    .section {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
     .settings-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      color: #3949ab;
-      font-weight: bold;
-      font-size: 12px;
-      user-select: none;
-    }
-    .settings-toggle .arrow { transition: transform 0.2s; }
-    .settings-toggle.open .arrow { transform: rotate(180deg); }
-    .settings-body { display: none; margin-top: 8px; }
-    .settings-body.open { display: block; }
-
-    .field { margin-bottom: 8px; }
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: #555;
-      margin-bottom: 3px;
-    }
-    .field input {
       width: 100%;
-      padding: 5px 8px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 12px;
-      font-family: monospace;
+      border: none;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
     }
-    .field input:focus { outline: none; border-color: #3949ab; }
-    .field input.error { border-color: #e53935; }
+
+    .settings-toggle .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .settings-toggle.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .settings-body {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .settings-body.open {
+      display: block;
+    }
+
+    .notice {
+      display: none;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+      font-size: 12px;
+    }
+
+    .info-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+      font-size: 12px;
+    }
+
+    .form-row {
+      margin-bottom: 9px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #3949ab;
+      box-shadow: 0 0 0 2px rgba(57, 73, 171, 0.15);
+    }
+
+    input.error {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .config-status {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .config-status.ok {
+      color: #15803d;
+    }
+
+    .config-status.err {
+      color: #dc2626;
+    }
+
+    .btn-group {
+      padding: 12px 14px;
+    }
+
+    button.main-btn {
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 10px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      text-align: left;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    button.main-btn small {
+      display: block;
+      margin-top: 2px;
+      font-weight: 400;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    button.main-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .setup-btn {
+      background: #e8eaf6;
+      color: #1a237e !important;
+    }
+
+    .sync-btn {
+      background: #1a237e;
+    }
+
+    .copy-btn {
+      background: #37474f;
+    }
 
     .save-btn {
       width: 100%;
-      padding: 6px;
+      border: none;
       background: #3949ab;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    .save-btn:hover { background: #283593; }
-
-    .config-status {
-      font-size: 11px;
-      margin-top: 6px;
-      padding: 4px 8px;
-      border-radius: 3px;
-    }
-    .config-status.ok  { background: #e8f5e9; color: #2e7d32; }
-    .config-status.err { background: #fce4ec; color: #c62828; }
-
-    /* ─── 버튼 영역 ─── */
-    .buttons {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
+      color: #ffffff;
       border-radius: 6px;
+      padding: 8px;
       cursor: pointer;
-      font-size: 13px;
-      font-weight: bold;
-      text-align: left;
-      transition: opacity 0.15s, background 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn:not(:disabled):hover { opacity: 0.88; }
-
-    .btn-setup { background: #e8eaf6; color: #1a237e; }
-    .btn-sync  { background: #1a237e; color: #fff; }
-    .btn-copy  { background: #37474f; color: #fff; }
-
-    .btn .icon { font-size: 16px; }
-    .btn .label { flex: 1; }
-    .btn .sub {
-      font-size: 10px;
-      font-weight: normal;
-      opacity: 0.75;
-      display: block;
-      margin-top: 1px;
-    }
-
-    /* ─── 결과 영역 ─── */
-    .result-area {
-      background: #fff;
-      border-top: 1px solid #e0e0e0;
-      padding: 10px 14px;
-      min-height: 48px;
-    }
-    #result {
+      font-weight: 700;
       font-size: 12px;
-      color: #333;
-      white-space: pre-wrap;
-      word-break: break-all;
-      max-height: 200px;
-      overflow-y: auto;
-      line-height: 1.5;
     }
-    #result.error { color: #c62828; }
-    #result.success { color: #2e7d32; }
 
-    /* ─── 경고 배너 ─── */
-    .notice {
-      background: #fff8e1;
-      border-left: 3px solid #f9a825;
-      padding: 7px 10px;
-      font-size: 11px;
-      color: #5d4037;
-      margin: 0 14px 8px;
-      border-radius: 0 4px 4px 0;
+    .result {
+      min-height: 90px;
+      padding: 12px 14px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-size: 12px;
+      color: #166534;
+    }
+
+    .result.ok {
+      color: #166534;
+    }
+
+    .result.err {
+      color: #dc2626;
+    }
+
+    .result.info {
+      color: #374151;
     }
   </style>
 </head>
 <body>
-
   <div class="header">
-    <h1>출결 싱크 헬퍼</h1>
-    <p>백오피스 출결 페이지에서 실행하세요.</p>
+    <div class="header-title">출결 싱크 헬퍼</div>
+    <div class="header-subtitle">
+      백오피스 출결 페이지에서 실행하세요.<br />
+      v15.2 통합 Web App 호환
+    </div>
   </div>
 
-  <!-- 설정 패널 -->
-  <div class="settings-panel">
-    <div class="settings-toggle" id="settingsToggle">
+  <div class="section">
+    <button id="settingsToggle" class="settings-toggle">
       <span>⚙️ 연결 설정</span>
       <span class="arrow">▼</span>
+    </button>
+
+    <div id="settingsBody" class="settings-body">
+      <div class="info-box">
+        <b>v15.2 통합 방식</b><br />
+        Web App URL은 하나만 입력합니다.<br />
+        기초 세팅은 <b>action: setup</b>, 데이터 전송은 <b>action: sync</b>로 자동 분기됩니다.
+      </div>
+
+      <div id="configNotice" class="notice">
+        Web App URL과 Google Sheets ID를 입력해주세요.
+      </div>
+
+      <div class="form-row">
+        <label for="webAppUrl">통합 Web App URL</label>
+        <input
+          id="webAppUrl"
+          type="text"
+          placeholder="https://script.google.com/macros/s/.../exec"
+        />
+      </div>
+
+      <div class="form-row">
+        <label for="spreadsheetId">Google Sheets ID 또는 URL</label>
+        <input
+          id="spreadsheetId"
+          type="text"
+          placeholder="시트 ID 또는 전체 URL"
+        />
+      </div>
+
+      <button id="saveConfigBtn" class="save-btn">설정 저장</button>
+      <div id="configStatus" class="config-status"></div>
     </div>
-    <div class="settings-body" id="settingsBody">
-      <div class="field">
-        <label>초기 세팅 Web App URL (setup_webapp.gs)</label>
-        <input type="text" id="setupUrl" placeholder="https://script.google.com/macros/s/..." />
-      </div>
-      <div class="field">
-        <label>데이터 수집 Web App URL (attendance_webapp.gs)</label>
-        <input type="text" id="syncUrl" placeholder="https://script.google.com/macros/s/..." />
-      </div>
-      <div class="field">
-        <label>Google Sheets ID</label>
-        <input type="text" id="spreadsheetId" placeholder="1D3FC8WpbEHz7-ckBFlRqa_..." />
-      </div>
-      <button class="save-btn" id="saveConfigBtn">설정 저장</button>
-      <div class="config-status" id="configStatus" style="display:none;"></div>
-    </div>
   </div>
 
-  <!-- 설정 미완료 경고 -->
-  <div class="notice" id="configNotice" style="display:none;">
-    ⚠️ 연결 설정이 완료되지 않았습니다. 위 ⚙️ 설정을 먼저 입력하세요.
-  </div>
-
-  <!-- 버튼 3개 -->
-  <div class="buttons">
-    <button class="btn btn-setup" id="setupBtn">
-      <span class="icon">🗂️</span>
-      <span class="label">
-        기초 세팅
-        <span class="sub">새 시트에 출결 관리 프레임 생성 (최초 1회)</span>
-      </span>
+  <div class="btn-group">
+    <button id="setupBtn" class="main-btn setup-btn">
+      📁 기초 세팅
+      <small>새 시트에 출결 관리 프레임 생성 또는 초기화</small>
     </button>
 
-    <button class="btn btn-sync" id="syncBtn">
-      <span class="icon">📤</span>
-      <span class="label">
-        데이터 수집 후 시트로 전송
-        <span class="sub">출결 데이터를 수집하여 Google Sheets에 기록</span>
-      </span>
+    <button id="syncBtn" class="main-btn sync-btn">
+      📥 데이터 수집 후 시트로 전송
+      <small>출결 데이터를 수집하여 Google Sheets에 기록</small>
     </button>
 
-    <button class="btn btn-copy" id="copyBtn">
-      <span class="icon">📋</span>
-      <span class="label">
-        수집 결과 JSON 복사
-        <span class="sub">마지막 수집 데이터를 클립보드에 복사</span>
-      </span>
+    <button id="copyBtn" class="main-btn copy-btn">
+      📋 수집 결과 JSON 복사
+      <small>마지막 수집 데이터를 클립보드에 복사</small>
     </button>
   </div>
 
-  <!-- 결과 출력 -->
-  <div class="result-area">
-    <div id="result">대기 중...</div>
-  </div>
+  <div id="result" class="result info"></div>
 
   <script src="config.js"></script>
   <script src="popup.js"></script>
